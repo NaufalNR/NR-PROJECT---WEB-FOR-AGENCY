@@ -1,0 +1,3008 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NR Project — Creative Digital Agency</title>
+    <meta
+      name="description"
+      content="NR Project — Studio digital kreatif yang membangun website premium, modern, dan powerful untuk bisnis kamu."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090d;
+        --bg2: #111117;
+        --bg3: #1b1b23;
+        --accent: #bdff00;
+        --accent-dim: rgba(189, 255, 0, 0.1);
+        --accent-glow: rgba(189, 255, 0, 0.25);
+        --text: #eeeef4;
+        --muted: #7a7a92;
+        --border: rgba(255, 255, 255, 0.07);
+        --radius: 16px;
+        --disp: "Syne", sans-serif;
+        --body: "Manrope", sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--body);
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        cursor: none;
+      }
+      ::selection {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--bg3);
+        border-radius: 2px;
+      }
+
+      /* CURSOR */
+      #cDot,
+      #cRing {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        top: 0;
+        left: 0;
+      }
+      #cDot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent);
+      }
+      #cRing {
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid var(--accent);
+        opacity: 0.55;
+        transition:
+          width 0.2s,
+          height 0.2s,
+          opacity 0.2s;
+      }
+      #cRing.hov {
+        width: 52px;
+        height: 52px;
+        opacity: 0.25;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6%;
+        transition: all 0.3s;
+      }
+      nav.scrolled {
+        background: rgba(9, 9, 13, 0.88);
+        backdrop-filter: blur(22px);
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        color: var(--text);
+        font-family: var(--disp);
+        font-weight: 800;
+        font-size: 1.3rem;
+        letter-spacing: -0.4px;
+      }
+      .logo-mark {
+        width: 32px;
+        height: 32px;
+        background: var(--accent);
+        color: var(--bg);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        flex-shrink: 0;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        letter-spacing: 0.2px;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--bg);
+        padding: 9px 20px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.83rem;
+        font-family: var(--disp);
+        text-decoration: none;
+        transition: all 0.2s;
+        letter-spacing: 0.2px;
+      }
+      .nav-cta:hover {
+        background: #cfff26;
+        transform: translateY(-1px);
+      }
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .hamburger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: var(--text);
+        border-radius: 2px;
+        transition: all 0.3s;
+      }
+      .mob-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 998;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+      }
+      .mob-menu.open {
+        display: flex;
+      }
+      .mob-menu a {
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--disp);
+        font-size: 1.8rem;
+        font-weight: 700;
+        transition: color 0.2s;
+      }
+      .mob-menu a:hover {
+        color: var(--accent);
+      }
+      .mob-close {
+        position: absolute;
+        top: 22px;
+        right: 6%;
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 1.6rem;
+        cursor: pointer;
+      }
+
+      /* SECTION BASE */
+      section {
+        padding: 104px 6%;
+      }
+      .s-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 18px;
+      }
+      .s-label::before {
+        content: "";
+        width: 18px;
+        height: 1.5px;
+        background: var(--accent);
+      }
+      h2.s-title {
+        font-family: var(--disp);
+        font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -1.2px;
+        margin-bottom: 14px;
+      }
+      .s-desc {
+        color: var(--muted);
+        max-width: 520px;
+        line-height: 1.72;
+        font-size: 0.975rem;
+      }
+
+      /* REVEAL */
+      .rev {
+        opacity: 0;
+        transform: translateY(38px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .rev.vis {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      .d4 {
+        transition-delay: 0.4s;
+      }
+      .d5 {
+        transition-delay: 0.5s;
+      }
+
+      /* === HERO === */
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-top: 110px;
+        position: relative;
+        overflow: hidden;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        pointer-events: none;
+      }
+      .orb1 {
+        width: 520px;
+        height: 520px;
+        background: rgba(189, 255, 0, 0.1);
+        top: -80px;
+        right: -80px;
+        animation: orbf 9s ease-in-out infinite;
+      }
+      .orb2 {
+        width: 380px;
+        height: 380px;
+        background: rgba(90, 90, 220, 0.07);
+        bottom: 40px;
+        left: -120px;
+        animation: orbf 11s ease-in-out infinite reverse;
+      }
+      .orb3 {
+        width: 220px;
+        height: 220px;
+        background: rgba(189, 255, 0, 0.07);
+        top: 45%;
+        left: 42%;
+        animation: orbf 7s ease-in-out infinite;
+      }
+      @keyframes orbf {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(28px, -18px) scale(1.06);
+        }
+        66% {
+          transform: translate(-18px, 22px) scale(0.94);
+        }
+      }
+      .hero-in {
+        max-width: 1180px;
+        margin: 0 auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(189, 255, 0, 0.08);
+        border: 1px solid rgba(189, 255, 0, 0.2);
+        padding: 6px 14px;
+        border-radius: 100px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.4px;
+        margin-bottom: 26px;
+      }
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: blink 2s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(0.75);
+        }
+      }
+      .hero-h {
+        font-family: var(--disp);
+        font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -3px;
+        margin-bottom: 26px;
+      }
+      .hero-h .acc {
+        color: var(--accent);
+      }
+      .hero-h .out {
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.28);
+        color: transparent;
+      }
+      .hero-p {
+        color: var(--muted);
+        font-size: 1.02rem;
+        line-height: 1.76;
+        max-width: 460px;
+        margin-bottom: 38px;
+      }
+      .hero-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-p {
+        background: var(--accent);
+        color: var(--bg);
+        padding: 13px 26px;
+        border-radius: 100px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        font-family: var(--disp);
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-p:hover {
+        background: #cfff26;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 36px var(--accent-glow);
+      }
+      .btn-s {
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        padding: 13px 26px;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        text-decoration: none;
+        font-family: var(--disp);
+        transition: all 0.25s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+      }
+      .btn-s:hover {
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateY(-2px);
+      }
+      .hero-stats {
+        display: flex;
+        gap: 30px;
+        margin-top: 46px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+      .stat-n {
+        font-family: var(--disp);
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .stat-n em {
+        color: var(--accent);
+        font-style: normal;
+      }
+      .stat-l {
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* HERO VISUAL */
+      .hero-vis {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mock-win {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.65),
+          0 0 0 1px rgba(255, 255, 255, 0.04);
+        width: 100%;
+        max-width: 460px;
+      }
+      .mock-bar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border);
+        background: var(--bg3);
+      }
+      .m-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .md-r {
+        background: #ff5f57;
+      }
+      .md-y {
+        background: #febc2e;
+      }
+      .md-g {
+        background: #28c840;
+      }
+      .mock-url {
+        flex: 1;
+        background: var(--bg);
+        height: 20px;
+        border-radius: 5px;
+        margin-left: 6px;
+      }
+      .mock-body {
+        padding: 18px;
+      }
+      .m-hb {
+        height: 10px;
+        background: var(--bg3);
+        border-radius: 5px;
+        width: 55%;
+        margin-bottom: 10px;
+      }
+      .m-ln {
+        height: 7px;
+        background: var(--bg3);
+        border-radius: 4px;
+        margin-bottom: 7px;
+      }
+      .m-ln-s {
+        width: 72%;
+      }
+      .m-ln-xs {
+        width: 48%;
+      }
+      .m-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 14px;
+      }
+      .m-card {
+        background: var(--bg3);
+        border-radius: 9px;
+        padding: 12px;
+        border: 1px solid var(--border);
+      }
+      .m-ci {
+        width: 26px;
+        height: 26px;
+        background: var(--accent-dim);
+        border-radius: 7px;
+        margin-bottom: 9px;
+      }
+      .m-cl {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        margin-bottom: 5px;
+      }
+      .m-cls {
+        width: 66%;
+      }
+      .m-ca {
+        width: 38px;
+        height: 6px;
+        background: var(--accent);
+        opacity: 0.65;
+        border-radius: 3px;
+      }
+      .fbadge {
+        position: absolute;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 11px 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+      }
+      .fb1 {
+        top: -18px;
+        left: -36px;
+        animation: fbf 4s ease-in-out infinite;
+      }
+      .fb2 {
+        bottom: -10px;
+        right: -18px;
+        animation: fbf 5s ease-in-out infinite 1.2s;
+      }
+      @keyframes fbf {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+      .fb-ic {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+      }
+      .fb-g {
+        background: rgba(40, 200, 80, 0.14);
+      }
+      .fb-b {
+        background: rgba(80, 120, 255, 0.14);
+      }
+
+      /* TRUSTED MARQUEE */
+      #trusted {
+        padding: 38px 0;
+        overflow: hidden;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--bg2);
+      }
+      .mq-label {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 2.2px;
+        color: var(--muted);
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+      .mq-wrap {
+        overflow: hidden;
+      }
+      .mq-track {
+        display: flex;
+        gap: 56px;
+        animation: mq 22s linear infinite;
+        width: max-content;
+      }
+      .mq-track:hover {
+        animation-play-state: paused;
+      }
+      @keyframes mq {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      .mq-item {
+        font-family: var(--disp);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.18);
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: color 0.3s;
+      }
+      .mq-item::after {
+        content: "✦";
+        font-size: 0.55rem;
+        color: var(--accent);
+        opacity: 0.4;
+      }
+      .mq-item:hover {
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      /* ABOUT */
+      #about {
+        background: var(--bg);
+      }
+      .about-in {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+      }
+      .about-vis {
+      }
+      .av-box {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        background: var(--bg3);
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--border);
+      }
+      .av-grad {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 28% 28%,
+            rgba(189, 255, 0, 0.14) 0%,
+            transparent 52%
+          ),
+          radial-gradient(
+            circle at 72% 72%,
+            rgba(100, 100, 255, 0.09) 0%,
+            transparent 52%
+          );
+      }
+      .av-nr {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+      }
+      .av-nr-txt {
+        font-family: var(--disp);
+        font-size: 5.5rem;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -4px;
+        line-height: 1;
+        opacity: 0.75;
+      }
+      .av-sub {
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 7px;
+      }
+      .av-tag {
+        position: absolute;
+        bottom: 18px;
+        right: 18px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: 0.8px;
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .as-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        text-align: center;
+        transition: border-color 0.3s;
+      }
+      .as-card:hover {
+        border-color: rgba(189, 255, 0, 0.28);
+      }
+      .as-n {
+        font-family: var(--disp);
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -1px;
+      }
+      .as-sym {
+        font-family: var(--disp);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 2px;
+      }
+      .as-l {
+        font-size: 0.76rem;
+        color: var(--muted);
+      }
+      .about-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 26px;
+      }
+      .about-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.55;
+      }
+      .al-ic {
+        color: var(--accent);
+        font-size: 0.65rem;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+
+      /* SERVICES */
+      #services {
+        background: var(--bg2);
+      }
+      .srv-in {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .srv-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 52px;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .srv-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .srv-card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 30px;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+        cursor: default;
+      }
+      .srv-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top left,
+          rgba(189, 255, 0, 0.055) 0%,
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .srv-card:hover::after {
+        opacity: 1;
+      }
+      .srv-card:hover {
+        border-color: rgba(189, 255, 0, 0.22);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.3);
+      }
+      .srv-card.feat {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .srv-card.feat * {
+        color: var(--bg) !important;
+      }
+      .srv-card.feat::after {
+        display: none;
+      }
+      .srv-card.feat:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 48px rgba(189, 255, 0, 0.28);
+      }
+      .srv-ic {
+        width: 46px;
+        height: 46px;
+        background: var(--accent-dim);
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        margin-bottom: 18px;
+      }
+      .srv-card.feat .srv-ic {
+        background: rgba(0, 0, 0, 0.13);
+      }
+      .srv-t {
+        font-family: var(--disp);
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 9px;
+        letter-spacing: -0.2px;
+      }
+      .srv-d {
+        color: var(--muted);
+        font-size: 0.84rem;
+        line-height: 1.63;
+      }
+      .srv-arr {
+        margin-top: 18px;
+        color: var(--accent);
+        font-size: 1.1rem;
+        transition: transform 0.2s;
+        display: inline-block;
+      }
+      .srv-card:hover .srv-arr {
+        transform: translate(4px, -4px);
+      }
+      .srv-card.feat .srv-arr {
+        color: var(--bg);
+      }
+
+      /* PROJECTS */
+      #projects {
+        background: var(--bg);
+      }
+      .prj-in {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .prj-hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 52px;
+        flex-wrap: wrap;
+        gap: 18px;
+      }
+      .prj-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      .prj-card {
+        border-radius: 20px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .prj-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 28px 56px rgba(0, 0, 0, 0.42);
+      }
+      .prj-card.lg {
+        grid-row: span 2;
+      }
+      .prj-thumb {
+        width: 100%;
+        min-height: 270px;
+        display: flex;
+        align-items: center;
+        justify-content: relative;
+        position: relative;
+        overflow: hidden;
+      }
+      .prj-card.lg .prj-thumb {
+        min-height: 560px;
+      }
+      .pb1 {
+        background: linear-gradient(135deg, #111827 0%, #1e3a5f 100%);
+      }
+      .pb2 {
+        background: linear-gradient(135deg, #18112e 0%, #2d1b69 100%);
+      }
+      .pb3 {
+        background: linear-gradient(135deg, #091814 0%, #0c3028 100%);
+      }
+      .prj-inner {
+        position: absolute;
+        inset: 0;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+      }
+      .prj-topbar {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-bottom: 14px;
+        opacity: 0.45;
+      }
+      .ptb-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .ptb-bar {
+        flex: 1;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.09);
+        border-radius: 2px;
+      }
+      .prj-ui {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      .pu-h {
+        height: 14px;
+        width: 52%;
+        background: rgba(255, 255, 255, 0.14);
+        border-radius: 4px;
+      }
+      .pu-l {
+        height: 7px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 3px;
+      }
+      .pu-ls {
+        width: 70%;
+      }
+      .pu-lxs {
+        width: 48%;
+      }
+      .pu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 7px;
+        margin-top: 8px;
+      }
+      .pu-blk {
+        height: 56px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 7px;
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .pu-hi {
+        background: rgba(189, 255, 0, 0.18) !important;
+        border-color: rgba(189, 255, 0, 0.28) !important;
+      }
+      .prj-btm {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 22px;
+        background: linear-gradient(
+          to top,
+          rgba(9, 9, 13, 0.92) 0%,
+          transparent 100%
+        );
+      }
+      .prj-cat {
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--accent);
+        margin-bottom: 5px;
+      }
+      .prj-name {
+        font-family: var(--disp);
+        font-size: 1.12rem;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+      }
+      .prj-ov {
+        position: absolute;
+        inset: 0;
+        background: rgba(9, 9, 13, 0.86);
+        backdrop-filter: blur(9px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 26px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .prj-card:hover .prj-ov {
+        opacity: 1;
+      }
+      .prj-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 14px;
+      }
+      .prj-stack span {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 4px 10px;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .prj-lnk {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--accent);
+        color: var(--bg);
+        padding: 10px 20px;
+        border-radius: 100px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: var(--disp);
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .prj-lnk:hover {
+        background: #cfff26;
+      }
+
+      /* PROCESS */
+      #process {
+        background: var(--bg2);
+      }
+      .proc-in {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .proc-hd {
+        text-align: center;
+        max-width: 580px;
+        margin: 0 auto 68px;
+      }
+      .proc-hd .s-label {
+        justify-content: center;
+      }
+      .proc-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .proc-steps::before {
+        content: "";
+        position: absolute;
+        top: 26px;
+        left: 12%;
+        right: 12%;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--border),
+          var(--border),
+          transparent
+        );
+      }
+      .proc-step {
+        text-align: center;
+        padding: 0 18px;
+      }
+      .pn-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+      .pn {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--disp);
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--muted);
+        transition: all 0.3s;
+        position: relative;
+        z-index: 1;
+      }
+      .proc-step:hover .pn {
+        background: var(--accent);
+        color: var(--bg);
+        border-color: var(--accent);
+        box-shadow: 0 0 0 8px var(--accent-dim);
+      }
+      .pt {
+        font-family: var(--disp);
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: -0.2px;
+        margin-bottom: 9px;
+      }
+      .pd {
+        color: var(--muted);
+        font-size: 0.83rem;
+        line-height: 1.6;
+      }
+
+      /* TESTIMONIALS */
+      #testimonials {
+        background: var(--bg);
+      }
+      .tst-in {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .tst-hd {
+        margin-bottom: 52px;
+      }
+      .tst-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .tc {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .tc:hover {
+        border-color: rgba(189, 255, 0, 0.2);
+        transform: translateY(-4px);
+      }
+      .tc-q {
+        font-size: 2.8rem;
+        color: var(--accent);
+        line-height: 0.9;
+        font-family: Georgia, serif;
+        margin-bottom: 14px;
+        opacity: 0.35;
+      }
+      .tc-txt {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        margin-bottom: 26px;
+      }
+      .tc-stars {
+        color: var(--accent);
+        font-size: 0.82rem;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+      }
+      .tc-author {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+      .tc-av {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--disp);
+        font-weight: 800;
+        font-size: 0.85rem;
+        border: 2px solid var(--border);
+        flex-shrink: 0;
+      }
+      .ta1 {
+        background: linear-gradient(135deg, #1a4a2e, #2d8a50);
+        color: #7dffb3;
+      }
+      .ta2 {
+        background: linear-gradient(135deg, #1a1a4a, #2d2d8a);
+        color: #9090ff;
+      }
+      .ta3 {
+        background: linear-gradient(135deg, #4a2a1a, #8a5030);
+        color: #ffb380;
+      }
+      .tc-n {
+        font-family: var(--disp);
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: -0.1px;
+      }
+      .tc-co {
+        font-size: 0.76rem;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+
+      /* PRICING */
+      #pricing {
+        background: var(--bg2);
+      }
+      .prc-in {
+        max-width: 1060px;
+        margin: 0 auto;
+      }
+      .prc-hd {
+        text-align: center;
+        margin-bottom: 52px;
+      }
+      .prc-hd .s-label {
+        justify-content: center;
+      }
+      .prc-hd .s-desc {
+        margin: 0 auto;
+        text-align: center;
+      }
+      .prc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .prc-card {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 34px 30px;
+        transition: all 0.3s;
+        position: relative;
+      }
+      .prc-card:hover {
+        border-color: rgba(189, 255, 0, 0.2);
+        transform: translateY(-3px);
+      }
+      .prc-card.pop {
+        background: var(--accent);
+        border-color: var(--accent);
+        transform: translateY(-6px);
+      }
+      .prc-card.pop:hover {
+        transform: translateY(-10px);
+      }
+      .pop-badge {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--bg);
+        color: var(--accent);
+        padding: 4px 14px;
+        border-radius: 100px;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border: 1px solid rgba(189, 255, 0, 0.25);
+      }
+      .prc-plan {
+        font-family: var(--disp);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 11px;
+      }
+      .prc-card.pop .prc-plan {
+        color: rgba(0, 0, 0, 0.45);
+      }
+      .prc-price {
+        font-family: var(--disp);
+        font-size: 2.7rem;
+        font-weight: 800;
+        letter-spacing: -1.5px;
+        color: var(--text);
+        line-height: 1;
+        margin-bottom: 5px;
+      }
+      .prc-price small {
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0;
+        opacity: 0.7;
+      }
+      .prc-card.pop .prc-price {
+        color: var(--bg);
+      }
+      .prc-per {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-bottom: 26px;
+      }
+      .prc-card.pop .prc-per {
+        color: rgba(0, 0, 0, 0.45);
+      }
+      .prc-div {
+        height: 1px;
+        background: var(--border);
+        margin-bottom: 26px;
+      }
+      .prc-card.pop .prc-div {
+        background: rgba(0, 0, 0, 0.14);
+      }
+      .prc-feats {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .prc-feats li {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .prc-card.pop .prc-feats li {
+        color: rgba(0, 0, 0, 0.62);
+      }
+      .prc-feats li::before {
+        content: "✓";
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--accent-dim);
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.66rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .prc-card.pop .prc-feats li::before {
+        background: rgba(0, 0, 0, 0.13);
+        color: var(--bg);
+      }
+      .prc-btn {
+        display: block;
+        text-align: center;
+        padding: 13px;
+        border-radius: 100px;
+        font-family: var(--disp);
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: all 0.25s;
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        background: transparent;
+      }
+      .prc-btn:hover {
+        border-color: rgba(189, 255, 0, 0.28);
+        background: rgba(189, 255, 0, 0.05);
+      }
+      .prc-card.pop .prc-btn {
+        background: var(--bg);
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .prc-card.pop .prc-btn:hover {
+        background: rgba(9, 9, 13, 0.88);
+      }
+
+      /* FAQ */
+      #faq {
+        background: var(--bg);
+      }
+      .faq-in {
+        max-width: 780px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .faq-hd {
+        margin-bottom: 52px;
+      }
+      .faq-hd .s-label {
+        justify-content: center;
+      }
+      .faq-hd .s-desc {
+        margin: 0 auto;
+      }
+      .faq-list {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .faq-item {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+        transition: border-color 0.3s;
+      }
+      .faq-item.open {
+        border-color: rgba(189, 255, 0, 0.2);
+      }
+      .faq-q {
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        user-select: none;
+        gap: 14px;
+      }
+      .faq-qt {
+        font-family: var(--disp);
+        font-size: 0.97rem;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: -0.15px;
+      }
+      .faq-ic {
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        background: var(--bg3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        transition: all 0.3s;
+      }
+      .faq-item.open .faq-ic {
+        background: var(--accent);
+        color: var(--bg);
+        transform: rotate(45deg);
+      }
+      .faq-ans {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .faq-ans.open {
+        max-height: 220px;
+      }
+      .faq-ai {
+        padding: 0 24px 22px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.7;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+
+      /* CTA */
+      #cta {
+        background: var(--bg2);
+        text-align: center;
+      }
+      .cta-in {
+        max-width: 700px;
+        margin: 0 auto;
+        position: relative;
+      }
+      .cta-glow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 420px;
+        height: 200px;
+        background: radial-gradient(
+          ellipse,
+          rgba(189, 255, 0, 0.1) 0%,
+          transparent 72%
+        );
+        pointer-events: none;
+      }
+      .cta-h {
+        font-family: var(--disp);
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        font-weight: 800;
+        letter-spacing: -1.8px;
+        line-height: 1.04;
+        margin-bottom: 18px;
+        position: relative;
+      }
+      .cta-h .acc {
+        color: var(--accent);
+      }
+      .cta-p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 36px;
+        position: relative;
+      }
+      .cta-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+      }
+
+      /* CONTACT */
+      #contact {
+        background: var(--bg);
+      }
+      .cnt-in {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .cnt-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .cnt-lnk {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 15px 18px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        text-decoration: none;
+        transition: all 0.25s;
+      }
+      .cnt-lnk:hover {
+        border-color: rgba(189, 255, 0, 0.22);
+        transform: translateX(4px);
+      }
+      .cnt-ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background: var(--accent-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+      .cnt-lb {
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+      }
+      .cnt-vl {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-top: 1px;
+      }
+      .cnt-arr {
+        margin-left: auto;
+        color: var(--muted);
+        transition:
+          transform 0.2s,
+          color 0.2s;
+        font-size: 0.95rem;
+      }
+      .cnt-lnk:hover .cnt-arr {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+      .cnt-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .fg {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .fg label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .fg input,
+      .fg textarea,
+      .fg select {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 13px 16px;
+        color: var(--text);
+        font-family: var(--body);
+        font-size: 0.92rem;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+        outline: none;
+        width: 100%;
+      }
+      .fg input::placeholder,
+      .fg textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.45;
+      }
+      .fg input:focus,
+      .fg textarea:focus,
+      .fg select:focus {
+        border-color: rgba(189, 255, 0, 0.38);
+        box-shadow: 0 0 0 4px rgba(189, 255, 0, 0.055);
+      }
+      .fg select {
+        appearance: none;
+        cursor: pointer;
+      }
+      .fg textarea {
+        resize: none;
+        min-height: 115px;
+      }
+      .fg-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+      }
+      .cnt-btn {
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        padding: 15px 30px;
+        border-radius: 100px;
+        font-family: var(--disp);
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 3px;
+        width: 100%;
+      }
+      .cnt-btn:hover {
+        background: #cfff26;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px var(--accent-glow);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        padding: 56px 6% 30px;
+      }
+      .ft-in {
+        max-width: 1180px;
+        margin: 0 auto;
+      }
+      .ft-top {
+        display: grid;
+        grid-template-columns: 2.2fr 1fr 1fr 1fr;
+        gap: 56px;
+        margin-bottom: 52px;
+      }
+      .ft-tagline {
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.65;
+        max-width: 250px;
+        margin: 14px 0 22px;
+      }
+      .ft-soc {
+        display: flex;
+        gap: 9px;
+      }
+      .ft-sc {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+        font-family: var(--disp);
+        transition: all 0.2s;
+      }
+      .ft-sc:hover {
+        background: var(--accent);
+        color: var(--bg);
+        border-color: var(--accent);
+      }
+      .ft-col-t {
+        font-family: var(--disp);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .ft-lnks {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ft-lnks a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: color 0.2s;
+      }
+      .ft-lnks a:hover {
+        color: var(--text);
+      }
+      .ft-bot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 22px;
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .ft-bot-lnks {
+        display: flex;
+        gap: 18px;
+      }
+      .ft-bot-lnks a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .ft-bot-lnks a:hover {
+        color: var(--text);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1060px) {
+        .hero-in {
+          grid-template-columns: 1fr;
+          gap: 44px;
+          text-align: center;
+        }
+        .hero-p {
+          margin: 0 auto 36px;
+        }
+        .hero-btns {
+          justify-content: center;
+        }
+        .hero-stats {
+          justify-content: center;
+        }
+        .hero-vis {
+          display: none;
+        }
+        .about-in {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .srv-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .prj-grid {
+          grid-template-columns: 1fr;
+        }
+        .prj-card.lg {
+          grid-row: span 1;
+        }
+        .prj-card.lg .prj-thumb {
+          min-height: 270px;
+        }
+        .proc-steps {
+          grid-template-columns: 1fr 1fr;
+          gap: 28px;
+        }
+        .proc-steps::before {
+          display: none;
+        }
+        .tst-grid {
+          grid-template-columns: 1fr;
+        }
+        .prc-grid {
+          grid-template-columns: 1fr;
+          max-width: 380px;
+          margin: 0 auto;
+        }
+        .prc-card.pop {
+          transform: none;
+        }
+        .prc-card.pop:hover {
+          transform: translateY(-4px);
+        }
+        .cnt-in {
+          grid-template-columns: 1fr;
+          gap: 44px;
+        }
+        .ft-top {
+          grid-template-columns: 1fr 1fr;
+          gap: 32px;
+        }
+      }
+      @media (max-width: 768px) {
+        section {
+          padding: 80px 5%;
+        }
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .hero-h {
+          font-size: 2.8rem;
+          letter-spacing: -2px;
+        }
+        .srv-grid {
+          grid-template-columns: 1fr;
+        }
+        .proc-steps {
+          grid-template-columns: 1fr;
+          gap: 22px;
+        }
+        .fg-row {
+          grid-template-columns: 1fr;
+        }
+        .ft-top {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        h2.s-title {
+          font-size: 1.85rem;
+          letter-spacing: -0.5px;
+        }
+        .ft-bot {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 480px) {
+        .hero-stats {
+          gap: 18px;
+          flex-wrap: wrap;
+        }
+        .stat-n {
+          font-size: 1.4rem;
+        }
+        .about-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .prc-card.pop {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cDot"></div>
+    <div id="cRing"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+      <a href="#" class="logo">
+        <div class="logo-mark">NR</div>
+        Project
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Start Project</a>
+      <div class="hamburger" id="ham">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mob-menu" id="mobMenu">
+      <button class="mob-close" id="mobClose">✕</button>
+      <a href="#about" onclick="closeMob()">About</a>
+      <a href="#services" onclick="closeMob()">Services</a>
+      <a href="#projects" onclick="closeMob()">Projects</a>
+      <a href="#pricing" onclick="closeMob()">Pricing</a>
+      <a href="#contact" onclick="closeMob()">Contact</a>
+      <a href="#contact" class="nav-cta" onclick="closeMob()">Start Project</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="hero-in">
+        <div>
+          <div class="badge-pill">
+            <span class="badge-dot"></span>Available for New Projects
+          </div>
+          <h1 class="hero-h">
+            We Build<br />
+            <span class="acc">Modern</span><br />
+            <span class="out">Digital</span><br />
+            Experiences
+          </h1>
+          <p class="hero-p">
+            NR Project adalah creative digital agency yang membangun website
+            premium, modern, dan performant — dirancang untuk membuat bisnis
+            kamu tampil beda dan mendominasi pasar.
+          </p>
+          <div class="hero-btns">
+            <a href="#projects" class="btn-p">View Projects <span>→</span></a>
+            <a href="#contact" class="btn-s">Start a Project <span>↗</span></a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-n">
+                <span class="counter" data-t="20">0</span><em>+</em>
+              </div>
+              <div class="stat-l">Projects Done</div>
+            </div>
+            <div>
+              <div class="stat-n">
+                <span class="counter" data-t="10">0</span><em>+</em>
+              </div>
+              <div class="stat-l">Happy Clients</div>
+            </div>
+            <div>
+              <div class="stat-n">
+                <span class="counter" data-t="99">0</span><em>%</em>
+              </div>
+              <div class="stat-l">Satisfaction Rate</div>
+            </div>
+            <div>
+              <div class="stat-n">
+                <span class="counter" data-t="2">0</span><em>+</em>
+              </div>
+              <div class="stat-l">Years Experience</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-vis">
+          <div style="position: relative; width: 100%; max-width: 450px">
+            <!-- Float badge 1 -->
+            <div class="fbadge fb1">
+              <div class="fb-ic fb-g">✓</div>
+              <div>
+                <div style="color: var(--text); font-size: 0.8rem">
+                  Project Launched
+                </div>
+                <div style="color: var(--muted); font-size: 0.7rem">
+                  E-Commerce Platform
+                </div>
+              </div>
+            </div>
+            <!-- Mockup -->
+            <div class="mock-win">
+              <div class="mock-bar">
+                <div class="m-dot md-r"></div>
+                <div class="m-dot md-y"></div>
+                <div class="m-dot md-g"></div>
+                <div class="mock-url"></div>
+              </div>
+              <div class="mock-body">
+                <div class="m-hb"></div>
+                <div class="m-ln"></div>
+                <div class="m-ln m-ln-s"></div>
+                <div class="m-ln m-ln-xs"></div>
+                <div class="m-cards">
+                  <div class="m-card">
+                    <div class="m-ci"></div>
+                    <div class="m-cl"></div>
+                    <div class="m-cl m-cls"></div>
+                    <div class="m-ca"></div>
+                  </div>
+                  <div class="m-card">
+                    <div
+                      class="m-ci"
+                      style="background: rgba(80, 120, 255, 0.14)"
+                    ></div>
+                    <div class="m-cl"></div>
+                    <div class="m-cl m-cls"></div>
+                    <div
+                      class="m-ca"
+                      style="background: rgba(80, 120, 255, 0.6)"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Float badge 2 -->
+            <div class="fbadge fb2">
+              <div class="fb-ic fb-b">⚡</div>
+              <div>
+                <div style="color: var(--text); font-size: 0.8rem">
+                  Performance Score
+                </div>
+                <div
+                  style="
+                    color: var(--accent);
+                    font-size: 0.7rem;
+                    font-weight: 700;
+                  "
+                >
+                  98 / 100 ✦
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUSTED -->
+    <div id="trusted">
+      <div class="mq-label">
+        Trusted by companies &amp; clients across Indonesia
+      </div>
+      <div class="mq-wrap">
+        <div class="mq-track">
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+          <span class="mq-item">NR PROJECT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-in">
+        <div class="about-vis rev">
+          <div class="av-box">
+            <div class="av-grad"></div>
+            <div class="av-nr">
+              <div class="av-nr-txt">NR</div>
+              <div class="av-sub">Project Studio</div>
+            </div>
+            <div class="av-tag">Est. 2023 ✦</div>
+          </div>
+          <div class="about-stats">
+            <div class="as-card rev d1">
+              <div class="as-n counter" data-t="20">0</div>
+              <div class="as-sym">+</div>
+              <div class="as-l">Projects Completed</div>
+            </div>
+            <div class="as-card rev d2">
+              <div class="as-n counter" data-t="10">0</div>
+              <div class="as-sym">+</div>
+              <div class="as-l">Happy Clients</div>
+            </div>
+            <div class="as-card rev d3">
+              <div class="as-n counter" data-t="99">0</div>
+              <div class="as-sym">%</div>
+              <div class="as-l">Satisfaction Rate</div>
+            </div>
+            <div class="as-card rev d4">
+              <div class="as-n counter" data-t="2">0</div>
+              <div class="as-sym">+</div>
+              <div class="as-l">Years Experience</div>
+            </div>
+          </div>
+        </div>
+        <div class="rev d2">
+          <div class="s-label">About NR Project</div>
+          <h2 class="s-title">
+            Kami craft digital products yang bikin dampak nyata
+          </h2>
+          <p class="s-desc" style="margin-bottom: 28px">
+            NR Project adalah studio digital kreatif yang berfokus pada
+            pembuatan website premium. Kami menggabungkan desain estetis dengan
+            teknologi modern untuk menghasilkan produk digital yang indah
+            sekaligus fungsional.
+          </p>
+          <ul class="about-list">
+            <li>
+              <span class="al-ic">✦</span>Desain premium dengan perhatian detail
+              tinggi pada setiap pixel
+            </li>
+            <li>
+              <span class="al-ic">✦</span>Code yang bersih, terstruktur, dan
+              mudah di-maintain jangka panjang
+            </li>
+            <li>
+              <span class="al-ic">✦</span>Responsive di semua device — mobile,
+              tablet, dan desktop 4K
+            </li>
+            <li>
+              <span class="al-ic">✦</span>Optimasi performa dan SEO dibangun
+              dari awal pengembangan
+            </li>
+            <li>
+              <span class="al-ic">✦</span>Support penuh setelah project selesai
+              diluncurkan
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="srv-in">
+        <div class="srv-hd rev">
+          <div>
+            <div class="s-label">Our Services</div>
+            <h2 class="s-title">What we do best</h2>
+          </div>
+          <p class="s-desc" style="max-width: 360px">
+            Layanan lengkap untuk membangun kehadiran digital bisnis kamu — dari
+            nol hingga siap bersaing.
+          </p>
+        </div>
+        <div class="srv-grid">
+          <div class="srv-card rev d1">
+            <div class="srv-ic">🎨</div>
+            <div class="srv-t">Web Design</div>
+            <p class="srv-d">
+              Desain UI/UX premium yang memadukan estetika modern dengan
+              pengalaman pengguna yang intuitif dan memikat.
+            </p>
+            <div class="srv-arr">↗</div>
+          </div>
+          <div class="srv-card feat rev d2">
+            <div class="srv-ic">⚡</div>
+            <div class="srv-t">Full Stack Development</div>
+            <p class="srv-d">
+              Pengembangan web end-to-end menggunakan teknologi terkini — React,
+              Next.js, Node.js, dan database modern.
+            </p>
+            <div class="srv-arr">↗</div>
+          </div>
+          <div class="srv-card rev d3">
+            <div class="srv-ic">📱</div>
+            <div class="srv-t">UI/UX Design</div>
+            <p class="srv-d">
+              Riset pengguna mendalam, wireframing, dan prototyping untuk
+              menciptakan pengalaman digital yang benar-benar user-centric.
+            </p>
+            <div class="srv-arr">↗</div>
+          </div>
+          <div class="srv-card rev d4">
+            <div class="srv-ic">✦</div>
+            <div class="srv-t">Branding &amp; Identity</div>
+            <p class="srv-d">
+              Pembangunan identitas brand yang kuat — logo, design system, dan
+              panduan visual yang konsisten di semua platform.
+            </p>
+            <div class="srv-arr">↗</div>
+          </div>
+          <div class="srv-card rev d5">
+            <div class="srv-ic">🚀</div>
+            <div class="srv-t">SEO Optimization</div>
+            <p class="srv-d">
+              Strategi SEO teknis dan konten untuk meningkatkan visibilitas
+              organik dan mendatangkan traffic berkualitas tinggi.
+            </p>
+            <div class="srv-arr">↗</div>
+          </div>
+          <div
+            class="srv-card rev"
+            style="
+              background: var(--bg2);
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              text-align: center;
+              border-style: dashed;
+            "
+          >
+            <div style="font-size: 2rem; margin-bottom: 10px; opacity: 0.35">
+              +
+            </div>
+            <div class="srv-t" style="opacity: 0.55">Custom Service</div>
+            <p class="srv-d" style="font-size: 0.8rem; margin-top: 7px">
+              Ada kebutuhan khusus? Mari diskusikan bersama.
+            </p>
+            <a
+              href="#contact"
+              class="btn-p"
+              style="margin-top: 18px; font-size: 0.8rem; padding: 10px 20px"
+              >Let's Talk</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="prj-in">
+        <div class="prj-hd rev">
+          <div>
+            <div class="s-label">Featured Work</div>
+            <h2 class="s-title">Projects we're proud of</h2>
+          </div>
+          <a href="#contact" class="btn-s" style="white-space: nowrap"
+            >View All Work ↗</a
+          >
+        </div>
+        <div class="prj-grid">
+          <!-- Project 1 Large -->
+          <div class="prj-card lg rev d1">
+            <div class="prj-thumb pb1">
+              <div class="prj-inner">
+                <div class="prj-topbar">
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-bar"></div>
+                </div>
+                <div class="prj-ui">
+                  <div class="pu-h"></div>
+                  <div class="pu-l"></div>
+                  <div class="pu-l pu-ls"></div>
+                  <div class="pu-grid">
+                    <div class="pu-blk pu-hi"></div>
+                    <div class="pu-blk"></div>
+                    <div class="pu-blk"></div>
+                    <div class="pu-blk"></div>
+                    <div class="pu-blk"></div>
+                    <div class="pu-blk pu-hi"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="prj-btm">
+              <div class="prj-cat">E-Commerce</div>
+              <div class="prj-name">ShopVibe — Fashion Platform</div>
+            </div>
+            <div class="prj-ov">
+              <div class="prj-stack">
+                <span>Next.js</span><span>Tailwind</span><span>Stripe</span
+                ><span>Supabase</span>
+              </div>
+              <a href="#" class="prj-lnk">Live Preview ↗</a>
+            </div>
+          </div>
+          <!-- Project 2 -->
+          <div class="prj-card rev d2">
+            <div class="prj-thumb pb2">
+              <div class="prj-inner">
+                <div class="prj-topbar">
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-bar"></div>
+                </div>
+                <div class="prj-ui">
+                  <div
+                    class="pu-h"
+                    style="background: rgba(130, 80, 255, 0.38); width: 44%"
+                  ></div>
+                  <div class="pu-l"></div>
+                  <div class="pu-l pu-lxs"></div>
+                </div>
+              </div>
+            </div>
+            <div class="prj-btm">
+              <div class="prj-cat">SaaS Dashboard</div>
+              <div class="prj-name">Analytix — Data Platform</div>
+            </div>
+            <div class="prj-ov">
+              <div class="prj-stack">
+                <span>React</span><span>Chart.js</span><span>Node.js</span>
+              </div>
+              <a href="#" class="prj-lnk">Live Preview ↗</a>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="prj-card rev d3">
+            <div class="prj-thumb pb3">
+              <div class="prj-inner">
+                <div class="prj-topbar">
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-dot"></div>
+                  <div class="ptb-bar"></div>
+                </div>
+                <div class="prj-ui">
+                  <div
+                    class="pu-h"
+                    style="background: rgba(0, 200, 160, 0.36); width: 54%"
+                  ></div>
+                  <div class="pu-l"></div>
+                  <div class="pu-l pu-ls"></div>
+                </div>
+              </div>
+            </div>
+            <div class="prj-btm">
+              <div class="prj-cat">Company Profile</div>
+              <div class="prj-name">GreenTech — Sustainability Co.</div>
+            </div>
+            <div class="prj-ov">
+              <div class="prj-stack">
+                <span>HTML/CSS/JS</span><span>GSAP</span>
+              </div>
+              <a href="#" class="prj-lnk">Live Preview ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process">
+      <div class="proc-in">
+        <div class="proc-hd rev">
+          <div class="s-label" style="justify-content: center">How We Work</div>
+          <h2 class="s-title">Our proven process</h2>
+          <p class="s-desc" style="margin: 0 auto">
+            Setiap project mengikuti alur kerja terstruktur yang telah teruji
+            untuk menghasilkan output terbaik.
+          </p>
+        </div>
+        <div class="proc-steps">
+          <div class="proc-step rev d1">
+            <div class="pn-wrap"><div class="pn">01</div></div>
+            <div class="pt">Discovery</div>
+            <p class="pd">
+              Memahami kebutuhan bisnis, target audiens, dan tujuan project
+              secara mendalam melalui konsultasi awal yang intens.
+            </p>
+          </div>
+          <div class="proc-step rev d2">
+            <div class="pn-wrap"><div class="pn">02</div></div>
+            <div class="pt">Design</div>
+            <p class="pd">
+              Membuat wireframe, mockup hi-fi, dan prototype interaktif yang
+              merepresentasikan visi akhir project secara visual.
+            </p>
+          </div>
+          <div class="proc-step rev d3">
+            <div class="pn-wrap"><div class="pn">03</div></div>
+            <div class="pt">Development</div>
+            <p class="pd">
+              Mengkonversi desain menjadi code yang bersih, responsif, dan
+              performant dengan teknologi stack terbaik.
+            </p>
+          </div>
+          <div class="proc-step rev d4">
+            <div class="pn-wrap"><div class="pn">04</div></div>
+            <div class="pt">Launch</div>
+            <p class="pd">
+              Deployment, testing menyeluruh, dan monitoring pasca-launch untuk
+              memastikan semuanya berjalan sempurna.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="tst-in">
+        <div class="tst-hd rev">
+          <div class="s-label">Testimonials</div>
+          <h2 class="s-title">What clients say</h2>
+        </div>
+        <div class="tst-grid">
+          <div class="tc rev d1">
+            <div class="tc-q">"</div>
+            <p class="tc-txt">
+              NR Project benar-benar melebihi ekspektasi saya. Website toko
+              online saya sekarang terlihat sangat premium dan penjualan
+              meningkat 40% sejak launch. Highly recommended!
+            </p>
+            <div class="tc-stars">★★★★★</div>
+            <div class="tc-author">
+              <div class="tc-av ta1">AH</div>
+              <div>
+                <div class="tc-n">Ahmad Hendra</div>
+                <div class="tc-co">CEO, Batik Nusantara Store</div>
+              </div>
+            </div>
+          </div>
+          <div class="tc rev d2">
+            <div class="tc-q">"</div>
+            <p class="tc-txt">
+              Proses kerjasama yang sangat profesional. Dashboard analytics yang
+              dibuat intuitif banget — tim saya langsung paham tanpa training
+              panjang. Mantap!
+            </p>
+            <div class="tc-stars">★★★★★</div>
+            <div class="tc-author">
+              <div class="tc-av ta2">SR</div>
+              <div>
+                <div class="tc-n">Siti Rahmawati</div>
+                <div class="tc-co">Product Manager, TechStart ID</div>
+              </div>
+            </div>
+          </div>
+          <div class="tc rev d3">
+            <div class="tc-q">"</div>
+            <p class="tc-txt">
+              Website company profile kami sekarang sering dipuji klien dan
+              investor. Desainnya clean, modern, dan loading-nya super cepat.
+              Best investment ever!
+            </p>
+            <div class="tc-stars">★★★★★</div>
+            <div class="tc-author">
+              <div class="tc-av ta3">BP</div>
+              <div>
+                <div class="tc-n">Budi Prasetyo</div>
+                <div class="tc-co">Founder, GreenSolutions Indonesia</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="prc-in">
+        <div class="prc-hd rev">
+          <div class="s-label">Pricing</div>
+          <h2 class="s-title">Transparent pricing</h2>
+          <p class="s-desc">
+            Pilih paket sesuai kebutuhan bisnis kamu. Semua paket sudah termasuk
+            revisi dan support purna jual.
+          </p>
+        </div>
+        <div class="prc-grid">
+          <div class="prc-card rev d1">
+            <div class="prc-plan">Starter</div>
+            <div class="prc-price"><small>Rp</small> 2,5 Jt</div>
+            <div class="prc-per">One-time payment</div>
+            <div class="prc-div"></div>
+            <ul class="prc-feats">
+              <li>Landing Page (1 halaman)</li>
+              <li>Responsive Design</li>
+              <li>Contact Form</li>
+              <li>SEO Basic</li>
+              <li>2x Revisi</li>
+              <li>Delivery 7 hari</li>
+            </ul>
+            <a href="#contact" class="prc-btn">Get Started</a>
+          </div>
+          <div class="prc-card pop rev d2">
+            <div class="pop-badge">✦ MOST POPULAR</div>
+            <div class="prc-plan">Professional</div>
+            <div class="prc-price"><small>Rp</small> 6 Jt</div>
+            <div class="prc-per">One-time payment</div>
+            <div class="prc-div"></div>
+            <ul class="prc-feats">
+              <li>Company Profile (5 halaman)</li>
+              <li>Custom Design System</li>
+              <li>Admin Dashboard</li>
+              <li>SEO Advanced</li>
+              <li>5x Revisi</li>
+              <li>Delivery 14 hari</li>
+              <li>1 bulan support gratis</li>
+            </ul>
+            <a href="#contact" class="prc-btn">Get Started</a>
+          </div>
+          <div class="prc-card rev d3">
+            <div class="prc-plan">Premium</div>
+            <div class="prc-price"><small>Rp</small> 15 Jt</div>
+            <div class="prc-per">One-time payment</div>
+            <div class="prc-div"></div>
+            <ul class="prc-feats">
+              <li>Full Stack Web App</li>
+              <li>Custom Backend + API</li>
+              <li>Database Design</li>
+              <li>Auth System</li>
+              <li>Payment Integration</li>
+              <li>Unlimited Revisi</li>
+              <li>3 bulan support gratis</li>
+            </ul>
+            <a href="#contact" class="prc-btn">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="faq-in">
+        <div class="faq-hd rev">
+          <div class="s-label">FAQ</div>
+          <h2 class="s-title">Frequently asked</h2>
+          <p class="s-desc">
+            Beberapa pertanyaan yang sering ditanyakan sebelum memulai project
+            bersama kami.
+          </p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item rev d1">
+            <div class="faq-q">
+              <span class="faq-qt"
+                >Berapa lama waktu pengerjaan satu project?</span
+              >
+              <div class="faq-ic">+</div>
+            </div>
+            <div class="faq-ans">
+              <div class="faq-ai">
+                Tergantung kompleksitas project. Landing page biasanya selesai
+                dalam 5–7 hari kerja, company profile 10–14 hari, dan full-stack
+                web app bisa 30–60 hari. Timeline pasti akan didiskusikan di
+                awal sebelum project dimulai.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rev d2">
+            <div class="faq-q">
+              <span class="faq-qt"
+                >Apakah bisa custom di luar paket yang ada?</span
+              >
+              <div class="faq-ic">+</div>
+            </div>
+            <div class="faq-ans">
+              <div class="faq-ai">
+                Tentu! Semua paket di atas adalah panduan harga dasar. Jika kamu
+                memiliki kebutuhan spesifik di luar paket tersebut, kita bisa
+                diskusikan dan saya akan memberikan penawaran khusus yang sesuai
+                dengan budget dan scope kamu.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rev d3">
+            <div class="faq-q">
+              <span class="faq-qt">Bagaimana sistem pembayarannya?</span>
+              <div class="faq-ic">+</div>
+            </div>
+            <div class="faq-ans">
+              <div class="faq-ai">
+                Sistem pembayaran dibagi dua tahap: 50% di awal sebagai tanda
+                jadi, dan 50% sisanya setelah project selesai dan kamu
+                menyetujui hasil akhirnya. Transfer bisa melalui bank transfer
+                atau e-wallet.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rev d4">
+            <div class="faq-q">
+              <span class="faq-qt"
+                >Apakah kamu menyediakan hosting dan domain?</span
+              >
+              <div class="faq-ic">+</div>
+            </div>
+            <div class="faq-ans">
+              <div class="faq-ai">
+                Saya bisa membantu setup hosting dan pembelian domain jika
+                dibutuhkan. Biaya hosting dan domain ditanggung oleh client,
+                namun saya akan membantu memilih provider terbaik dengan harga
+                paling efisien.
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rev d5">
+            <div class="faq-q">
+              <span class="faq-qt"
+                >Apakah website yang dibuat mobile-friendly?</span
+              >
+              <div class="faq-ic">+</div>
+            </div>
+            <div class="faq-ans">
+              <div class="faq-ai">
+                100% ya! Semua website yang saya buat menggunakan pendekatan
+                mobile-first dan fully responsive di semua ukuran layar — dari
+                smartphone 320px hingga desktop 4K. Ini adalah standar
+                non-negotiable di setiap project.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="cta">
+      <div class="cta-in rev">
+        <div class="cta-glow"></div>
+        <h2 class="cta-h">
+          Let's Build Something<br /><span class="acc">Amazing</span> Together
+        </h2>
+        <p class="cta-p">
+          Punya ide project? Yuk diskusikan dan kita wujudkan menjadi digital
+          experience yang memukau dan menghasilkan.
+        </p>
+        <div class="cta-btns">
+          <a href="#contact" class="btn-p">Contact Me ✦</a>
+          <a href="https://wa.me/085706114856" target="_blank" class="btn-s"
+            >Book a Call ↗</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="cnt-in">
+        <div class="rev">
+          <div class="s-label">Get In Touch</div>
+          <h2 class="s-title">Start your project today</h2>
+          <p class="s-desc">
+            Ceritakan project impian kamu dan kita mulai perjalanan membangun
+            sesuatu yang luar biasa bersama.
+          </p>
+          <div class="cnt-links">
+            <a href="mailto:nopalriadi80@email.com" class="cnt-lnk">
+              <div class="cnt-ic">📧</div>
+              <div>
+                <div class="cnt-lb">Email</div>
+                <div class="cnt-vl">nopalriadi80@email.com</div>
+              </div>
+              <div class="cnt-arr">→</div>
+            </a>
+            <a
+              href="https://wa.me/085706114856"
+              target="_blank"
+              class="cnt-lnk"
+            >
+              <div class="cnt-ic">💬</div>
+              <div>
+                <div class="cnt-lb">WhatsApp</div>
+                <div class="cnt-vl">085706114856</div>
+              </div>
+              <div class="cnt-arr">→</div>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/naufal-nawwar-riadi-bab818380/"
+              target="_blank"
+              class="cnt-lnk"
+            >
+              <div class="cnt-ic">💼</div>
+              <div>
+                <div class="cnt-lb">LinkedIn</div>
+                <div class="cnt-vl">linkedin.com/in/nr-project</div>
+              </div>
+              <div class="cnt-arr">→</div>
+            </a>
+            <a
+              href="https://github.com/NaufalNR"
+              target="_blank"
+              class="cnt-lnk"
+            >
+              <div class="cnt-ic">⚡</div>
+              <div>
+                <div class="cnt-lb">GitHub</div>
+                <div class="cnt-vl">github.com/nr-project</div>
+              </div>
+              <div class="cnt-arr">→</div>
+            </a>
+          </div>
+        </div>
+        <div class="rev d2">
+          <form class="cnt-form" onsubmit="submitForm(event)">
+            <div class="fg-row">
+              <div class="fg">
+                <label>Nama Lengkap</label
+                ><input type="text" placeholder="Your Name" required />
+              </div>
+              <div class="fg">
+                <label>Email</label
+                ><input type="email" placeholder="Your Email" required />
+              </div>
+            </div>
+            <div class="fg">
+              <label>Jenis Project</label>
+              <select>
+                <option value="" disabled selected>
+                  Pilih jenis project...
+                </option>
+                <option>Landing Page</option>
+                <option>Company Profile</option>
+                <option>E-Commerce</option>
+                <option>SaaS / Web App</option>
+                <option>UI/UX Design</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Budget Range</label>
+              <select>
+                <option value="" disabled selected>Perkiraan budget...</option>
+                <option>&lt; Rp 2,5 Juta</option>
+                <option>Rp 2,5 – 6 Juta</option>
+                <option>Rp 6 – 15 Juta</option>
+                <option>&gt; Rp 15 Juta</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Ceritakan Project Kamu</label
+              ><textarea
+                placeholder="Ceritakan lebih detail tentang project yang kamu inginkan, target audiens, referensi desain, dan hal lain yang relevan..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="cnt-btn" id="submitBtn">
+              <span>Kirim Pesan</span><span>✦</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-in">
+        <div class="ft-top">
+          <div>
+            <a
+              href="#"
+              class="logo"
+              style="
+                display: inline-flex;
+                text-decoration: none;
+                color: var(--text);
+              "
+              ><div class="logo-mark">NR</div>
+              Project</a
+            >
+            <p class="ft-tagline">
+              Creative digital agency yang membangun pengalaman web premium
+              untuk bisnis yang ingin tampil beda dan mendominasi pasar.
+            </p>
+            <div class="ft-soc">
+              <a href="#" class="ft-sc">in</a>
+              <a href="#" class="ft-sc">gh</a>
+              <a href="#" class="ft-sc">wa</a>
+              <a href="#" class="ft-sc">ig</a>
+            </div>
+          </div>
+          <div>
+            <div class="ft-col-t">Services</div>
+            <ul class="ft-lnks">
+              <li><a href="#services">Web Design</a></li>
+              <li><a href="#services">Full Stack Dev</a></li>
+              <li><a href="#services">UI/UX Design</a></li>
+              <li><a href="#services">Branding</a></li>
+              <li><a href="#services">SEO</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ft-col-t">Company</div>
+            <ul class="ft-lnks">
+              <li><a href="#about">About</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#process">Process</a></li>
+              <li><a href="#testimonials">Testimonials</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="ft-col-t">Contact</div>
+            <ul class="ft-lnks">
+              <li><a href="mailto:nr.project@email.com">Email Us</a></li>
+              <li><a href="#">WhatsApp</a></li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">GitHub</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ft-bot">
+          <div>© 2025 NR Project. All rights reserved.</div>
+          <div class="ft-bot-lnks">
+            <a href="#">Privacy Policy</a><a href="#">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* CURSOR */
+      const cDot = document.getElementById("cDot"),
+        cRing = document.getElementById("cRing");
+      if (window.matchMedia("(pointer:fine)").matches) {
+        let mx = 0,
+          my = 0,
+          rx = 0,
+          ry = 0;
+        document.addEventListener("mousemove", (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          cDot.style.cssText = `left:${mx}px;top:${my}px`;
+        });
+        (function loop() {
+          rx += (mx - rx) * 0.14;
+          ry += (my - ry) * 0.14;
+          cRing.style.cssText = `left:${rx}px;top:${ry}px`;
+          requestAnimationFrame(loop);
+        })();
+        document
+          .querySelectorAll("a,button,.srv-card,.prj-card,.tc,.faq-q,.prc-card")
+          .forEach((el) => {
+            el.addEventListener("mouseenter", () => cRing.classList.add("hov"));
+            el.addEventListener("mouseleave", () =>
+              cRing.classList.remove("hov"),
+            );
+          });
+      } else {
+        cDot.style.display = "none";
+        cRing.style.display = "none";
+        document.body.style.cursor = "auto";
+      }
+
+      /* NAV SCROLL */
+      window.addEventListener("scroll", () =>
+        document
+          .getElementById("nav")
+          .classList.toggle("scrolled", scrollY > 28),
+      );
+
+      /* MOBILE MENU */
+      document
+        .getElementById("ham")
+        .addEventListener("click", () =>
+          document.getElementById("mobMenu").classList.add("open"),
+        );
+      document.getElementById("mobClose").addEventListener("click", closeMob);
+      function closeMob() {
+        document.getElementById("mobMenu").classList.remove("open");
+      }
+
+      /* SMOOTH SCROLL */
+      document.querySelectorAll('a[href^="#"]').forEach((a) =>
+        a.addEventListener("click", function (e) {
+          const t = document.querySelector(this.getAttribute("href"));
+          if (t) {
+            e.preventDefault();
+            t.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }),
+      );
+
+      /* REVEAL */
+      const ro = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("vis");
+          }),
+        { threshold: 0.1, rootMargin: "0px 0px -44px 0px" },
+      );
+      document.querySelectorAll(".rev").forEach((el) => ro.observe(el));
+
+      /* COUNTER */
+      const co = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target,
+              target = +el.dataset.t,
+              dur = 1400,
+              step = target / (dur / 16);
+            let cur = 0;
+            const t = setInterval(() => {
+              cur += step;
+              if (cur >= target) {
+                el.textContent = target;
+                clearInterval(t);
+              } else el.textContent = Math.floor(cur);
+            }, 16);
+            co.unobserve(el);
+          }),
+        { threshold: 0.5 },
+      );
+      document.querySelectorAll(".counter").forEach((el) => co.observe(el));
+
+      /* FAQ */
+      document.querySelectorAll(".faq-q").forEach((q) =>
+        q.addEventListener("click", () => {
+          const item = q.parentElement,
+            ans = item.querySelector(".faq-ans"),
+            wasOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((i) => {
+            i.classList.remove("open");
+            i.querySelector(".faq-ans").classList.remove("open");
+          });
+          if (!wasOpen) {
+            item.classList.add("open");
+            ans.classList.add("open");
+          }
+        }),
+      );
+
+      /* FORM */
+      function submitForm(e) {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.innerHTML = "<span>Pesan Terkirim! 🎉</span>";
+        btn.style.background = "#28C840";
+        setTimeout(() => {
+          btn.innerHTML = "<span>Kirim Pesan</span><span>✦</span>";
+          btn.style.background = "";
+          e.target.reset();
+        }, 3200);
+      }
+    </script>
+  </body>
+</html>
